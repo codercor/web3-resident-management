@@ -1,37 +1,17 @@
-# Citizen Registration Blockchain Prototype
+# Resident registration on Ethereum
 
-This is a blockchain prototype for citizen registration, utilizing a secure front-end login page and a back-end Solidity implementation for Ethereum chain registration. The project aims to demonstrate the potential of blockchain technology in managing citizen records securely and transparently.
+A 2023 prototype for exploring how a Next.js application interacts with an Ethereum smart contract. The contract handles resident registration, income declarations and tax payments.
 
-## Features
+## Follow a registration
 
-- **Citizen Registration**: Citizens can register their information on the Ethereum blockchain using the provided front-end login page. The registration data is securely stored and immutable.
+1. Start with the [Next.js page](frontend/src/app/page.tsx) and the [UI components](frontend/src/components). The frontend uses Web3.js and a [contract ABI](frontend/src/abi) to call the contract.
+2. In [ResidentRegistration.sol](backend/contracts/ResidentRegistration.sol), follow `registerResident` and `updateResident` to see how a record changes. Compare the lookup functions with `declareIncome` and `payTax`.
+3. Read the [Truffle tests](backend/test) alongside the [deployment script](backend/migrations/1_ResidentRegistration.js) to see how the prototype exercises the contract.
 
-- **Secure Login**: The front-end login page ensures secure access to the citizen registration portal. Proper authentication mechanisms are implemented to protect user data.
+## Scope and privacy
 
-- **Decentralized Storage**: The citizen registration information is stored on the Ethereum blockchain, ensuring decentralization and transparency.
+Use synthetic records, a disposable local development chain and test accounts with no real funds. A login screen does not make public blockchain data confidential. Never enter personal identifiers or financial information in this prototype.
 
-- **Data Privacy**: Only the citizen and authorized parties with the right permissions can access and modify their registration data.
+The repository preserves the original Truffle setup. Review the network configuration before running it locally. Keep wallet material and provider credentials out of source control and logs.
 
-- **Smart Contracts**: The back-end implementation is done using Solidity smart contracts, ensuring reliable and trustless execution of the registration process.
-
-## Technologies Used
-
-- Solidity: Smart contract development language for Ethereum.
-- React: Front-end JavaScript library for building user interfaces.
-- Web3.js: JavaScript library for interacting with Ethereum.
-
-## Contributions
-
-Contributions to the project are welcome! If you find any issues or have suggestions for improvements, feel free to create a pull request or open an issue.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## Contact
-
-For any questions or inquiries, please contact:
-
-Your Name
-Email: mustafa.cor@outlook.com
-LinkedIn: [My LinkedIn Profile](https://www.linkedin.com/in/codercor/)
+[Backend license](backend/LICENSE)
