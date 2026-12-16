@@ -1,8 +1,6 @@
 require("dotenv").config();
 const HDWalletProvider = require("@truffle/hdwallet-provider");
 const { INFURA_API_KEY, MNEMONIC } = process.env;
-console.log("INFURA_API_KEY: ", INFURA_API_KEY);
-console.log("MNEMONIC: ", MNEMONIC);
 module.exports = {
   networks: {
     _sepolia: {
